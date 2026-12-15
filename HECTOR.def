@@ -1,0 +1,35 @@
+Bootstrap: docker
+From: python:3.12.12-slim
+ 
+%labels
+    Version 1.0
+ 
+%environment
+    export NUMBA_CACHE_DIR=/tmp/numba_cache
+    export LC_ALL=C.UTF-8
+    export LANG=C.UTF-8
+
+%files
+    pyproject.toml /opt/HECTOR/pyproject.toml
+    requirements.txt /opt/HECTOR/requirements.txt
+    README.md /opt/HECTOR/README.md
+    LICENSE.md /opt/HECTOR/LICENSE.md
+    src /opt/HECTOR/src
+ 
+%post
+    cd /opt/HECTOR
+    pip install --no-cache-dir --upgrade pip
+    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir .
+    pip check
+ 
+%runscript
+    if [ $# -eq 0 ]; then
+        echo "Usage: apptainer run hector.sif <train|predict|featureselect> [options]"
+        exit 1
+    fi
+    exec "$@"
+
+%help
+    Available commands: train, predict, featureselect (add --help for options).
+    Example: apptainer run hector.sif train --config config.yaml

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "HECTOR"
+version = "1.0"
+description = "Machine Learning package for hierarchical classification, compatible with scikit-learn."
+authors = [
+  { name="Pierre Gestraud", email="pierre.gestraud@curie.fr" }
+]
+readme = "README.md"
+requires-python = ">=3.12"
+license-files = ["LICENSE.md"]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.6",
+  "xgboost>=2.1",
+  "skops>=0.13",
+  "click>=8",
+  "pyyaml",
+  "joblib",
+  "matplotlib",
+  "seaborn",
+  "upsetplot",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+shap = ["shap"]
+gpu = ["cuml"]
+
+[project.scripts]
+train = "HECTOR.cli:train"
+predict = "HECTOR.cli:predict"
+modelinfo = "HECTOR.cli:modelinfo"
+featureselect = "HECTOR.cli:featureselection"
+
+[tool.setuptools.packages.find]
+where = ["src"]
